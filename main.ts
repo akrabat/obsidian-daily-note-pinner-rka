@@ -1,6 +1,6 @@
 import { Plugin, FileView } from 'obsidian';
 
-const dateRegex = /\d{4}-\d{2}-\d{2}/;
+const dateRegex = /\d{4}-\d{2}-\d{2} \w+/;
 
 export default class DailyNotePinnerPlugin extends Plugin {
 	async onload() {
@@ -15,7 +15,8 @@ export default class DailyNotePinnerPlugin extends Plugin {
 		const year = date.getFullYear();
 		const month = String(date.getMonth() + 1).padStart(2, '0');
 		const day = String(date.getDate()).padStart(2, '0');
-		const today = `${year}-${month}-${day}`;
+		const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' });
+		const today = `${year}-${month}-${day} ${dayOfWeek}`;
 
 		this.app.workspace.iterateRootLeaves(leaf => {
 			if (leaf.view instanceof FileView && dateRegex.test(leaf.view.file?.basename ?? "")) {
