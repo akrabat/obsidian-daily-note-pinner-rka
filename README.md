@@ -2,15 +2,19 @@
 
 This Obsidian Plugin makes sure your Daily Note of the current day is always pinned. It also unpinns all Daily Notes of past and future days automatically.
 
+If the only other Daily Note is yesterday's when today's is pinned, then it will close yesterday's note.
+
+## Compilation
+
+Create the `main.js` file with `npm run build`
+
 ## Installation
 
--   Install BRAT from the Community Plugins in Obsidian if not already installed
--   Enable the BRAT plugin in the settings
--   Open the command palette and run the command BRAT: Add a beta plugin for testing
--   Enter the following URL: `https://github.com/lukemt/obsidian-daily-note-pinner`
--   Enable the Daily Note Pinner plugin in the settings
--   Now your Daily Note of the current day will always be pinned!
+- Create a new folder in your vault's `.obsidian/plugins` folder called `obsidian-daily-note-pinner-rka`.
+- Copy `main.js` and `manifest.js` to your new folder
+- Reload the community plugins in Obsidian settings
+- Enable the Daily Note Pinner (RKA) plugin in Obsidian settings
 
 ## Limitations
 
--   Only works with the default Daily Note format `YYYY-MM-DD`
+-   Only works with the Daily Note format `YYYY-MM-DD {weekday}`
