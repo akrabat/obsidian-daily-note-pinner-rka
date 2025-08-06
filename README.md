@@ -18,3 +18,10 @@ Create the `main.js` file with `npm run build`
 ## Limitations
 
 -   Only works with the Daily Note format `YYYY-MM-DD {weekday}`
+
+
+## Licensing
+
+This plugin is MIT licensed. 
+
+Based on lukemt's [Daily Note Pinner](https://github.com/lukemt/obsidian-daily-note-pinner), so some parts are Copyright (c) 2023 lukemt
