@@ -1,6 +1,6 @@
 import { Plugin, FileView } from 'obsidian';
 
-const dateRegex = /\d{4}-\d{2}-\d{2} \w+/;
+const dailyNoteRegex = /\d{4}-\d{2}-\d{2} (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/;
 
 export default class DailyNotePinnerPlugin extends Plugin {
 	async onload() {
@@ -19,7 +19,7 @@ export default class DailyNotePinnerPlugin extends Plugin {
 		const today = `${year}-${month}-${day} ${dayOfWeek}`;
 
 		this.app.workspace.iterateRootLeaves(leaf => {
-			if (leaf.view instanceof FileView && dateRegex.test(leaf.view.file?.basename ?? "")) {
+			if (leaf.view instanceof FileView && dailyNoteRegex.test(leaf.view.file?.basename ?? "")) {
 				const shouldBePinned = leaf.view.file?.basename === today;
 				// @ts-ignore
 				if (leaf.pinned !== shouldBePinned) {

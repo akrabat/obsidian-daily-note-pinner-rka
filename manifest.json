@@ -1,10 +1,10 @@
 {
-	"id": "daily-note-pinner",
-	"name": "Daily Note Pinner",
+	"id": "daily-note-pinner-rka",
+	"name": "Daily Note Pinner (RKA)",
 	"version": "1.1.0",
 	"minAppVersion": "0.15.0",
-	"description": "Pins the Daily Note of the present day. Unpinns all Daily Notes of past and future days.",
-	"author": "LukeMT",
+	"description": "Pins the Daily Note of the present day. Unpins all Daily Notes of past and future days.",
+	"author": "LukeMT, RKA",
 	"authorUrl": "https://github.com/lukemt/",
 	"isDesktopOnly": false
 }
