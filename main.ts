@@ -33,6 +33,7 @@ export default class DailyNotePinnerPlugin extends Plugin {
 		let todayLeaf: WorkspaceLeaf | null = null;
 		let yesterdayLeaf: WorkspaceLeaf | null = null;
 		let yesterdayWasPinned = false;
+		let todayAlreadyPinned = false;
 		const dailyNoteLeaves: WorkspaceLeaf[] = [];
 
 		this.app.workspace.iterateRootLeaves(leaf => {
@@ -45,6 +46,7 @@ export default class DailyNotePinnerPlugin extends Plugin {
 				
 				if (filename === today) {
 					todayLeaf = leaf;
+					todayAlreadyPinned = currentlyPinned;
 					console.log('DNP: Found today\'s note');
 				} else if (filename === yesterdayName) {
 					yesterdayLeaf = leaf;
@@ -76,6 +78,53 @@ export default class DailyNotePinnerPlugin extends Plugin {
 		} else {
 			console.log('DNP: Not checking close conditions - conditions not met');
 		}
+
+		// Move today's note to second tab position if it's pinned
+		if (todayLeaf && !todayAlreadyPinned) {
+			console.log('DNP: Need to move today\'s note to second tab position!');
+			
+			// Get all root leaves to find current position
+			const allLeaves: WorkspaceLeaf[] = [];
+			this.app.workspace.iterateRootLeaves(leaf => {
+				allLeaves.push(leaf);
+			});
+
+			// if the first leaf is a weekly note, then the targetIndex should be 1, otherwise it should be 0
+			let targetIndex = 0;
+			if (allLeaves.length > 0 && allLeaves[0].view instanceof FileView && allLeaves[0].view.file?.basename.includes('Weekly')) {
+				targetIndex = 1;
+			}
+			
+			const currentIndex = allLeaves.indexOf(todayLeaf as WorkspaceLeaf);
+			console.log('DNP: Current tab position:', currentIndex, 'of', allLeaves.length, 'tabs');
+			
+			// Move to position 1 (second tab) if not already there and there are enough tabs			
+			if (currentIndex > targetIndex && allLeaves.length > targetIndex) {
+				console.log('DNP: Attempting to move tab from position', currentIndex, 'to position', targetIndex);
+
+				try {
+					const parent = (todayLeaf as any).parent;
+
+					// Remove the leaf from its current position
+					const currentIndex = parent.children.indexOf(todayLeaf);
+					parent.children.splice(currentIndex, 1);
+
+					// Insert it at the new position
+					parent.children.splice(targetIndex, 0, todayLeaf);
+
+					// Trigger a layout update
+					parent.recomputeChildrenDimensions();
+
+				} catch (error) {
+					console.log('DNP: Failed to move tab:', error);
+				}
+			} else {
+				console.log('DNP: Today\'s note already in correct position or not enough tabs');
+			}
+		} else {
+			console.log('DNP: No need to move today\'s note as we did not pin it');
+		}
+
 		console.log('................................................');
 	}
 }
